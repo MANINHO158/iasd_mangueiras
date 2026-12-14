@@ -1,0 +1,1504 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IASD Mangueiras | Cultos, Escola Sabatina, Pequenos Grupos &amp; Recursos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #0b2239;
+      --navy-dark: #071726;
+      --navy-mid: #123456;
+      --sky: #0ea5e9;
+      --sky-dark: #0284c7;
+      --sky-soft: rgba(14, 165, 233, 0.12);
+      --gold: #d4af37;
+      --gold-light: #f3dc8b;
+      --gold-soft: rgba(212, 175, 55, 0.14);
+      --bg: #f4f7fa;
+      --surface: #ffffff;
+      --surface-alt: #eef3f8;
+      --text: #0f2338;
+      --muted: #52677d;
+      --border: #d8e2ec;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --shadow-sm: 0 4px 14px rgba(11, 34, 57, 0.06);
+      --shadow-md: 0 12px 30px rgba(11, 34, 57, 0.1);
+      --shadow-lg: 0 22px 48px rgba(11, 34, 57, 0.16);
+      --max: 1180px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header & Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(11, 34, 57, 0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.22);
+      color: #fff;
+    }
+
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 74px;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-mark {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--navy-mid), var(--navy-dark));
+      border: 1.5px solid var(--gold);
+      display: grid;
+      place-items: center;
+      color: var(--gold);
+      flex-shrink: 0;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+    }
+
+    .brand-title {
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: 0.02em;
+      line-height: 1.15;
+    }
+
+    .brand-sub {
+      font-size: 0.74rem;
+      color: var(--gold-light);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.86);
+      padding: 8px 12px;
+      border-radius: 999px;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    nav a:hover {
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+    }
+
+    .nav-cta {
+      background: linear-gradient(135deg, var(--sky), var(--sky-dark)) !important;
+      color: #fff !important;
+      box-shadow: 0 6px 16px rgba(14, 165, 233, 0.35);
+    }
+
+    .nav-cta:hover {
+      filter: brightness(1.06);
+    }
+
+    .menu-btn {
+      display: none;
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      font-size: 1.25rem;
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 86% 18%, rgba(14, 165, 233, 0.28), transparent 42%),
+        radial-gradient(circle at 12% 88%, rgba(212, 175, 55, 0.18), transparent 40%),
+        linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 55%, var(--navy-mid) 100%);
+      color: #fff;
+      padding: 64px 0 68px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(14, 165, 233, 0.18);
+      border: 1px solid rgba(14, 165, 233, 0.45);
+      color: #bae6fd;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    .dot-live {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #38bdf8;
+      box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.25);
+    }
+
+    h1 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(2.35rem, 4.4vw, 3.6rem);
+      line-height: 1.06;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    h1 span {
+      color: var(--gold-light);
+    }
+
+    .hero p {
+      font-size: 1.02rem;
+      color: rgba(255, 255, 255, 0.86);
+      max-width: 590px;
+      margin-bottom: 26px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      border: none;
+      transition: transform 0.18s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--sky), var(--sky-dark));
+      color: #fff;
+      box-shadow: 0 10px 22px rgba(14, 165, 233, 0.35);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold), #b8911e);
+      color: var(--navy-dark);
+      box-shadow: 0 10px 22px rgba(212, 175, 55, 0.28);
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--navy);
+      border: 1.5px solid var(--border);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--sky);
+      color: var(--sky-dark);
+      background: var(--sky-soft);
+    }
+
+    .btn-sm {
+      padding: 8px 14px;
+      font-size: 0.84rem;
+      border-radius: 9px;
+    }
+
+    .quick-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      font-size: 0.82rem;
+      color: #f8fafc;
+    }
+
+    .pill strong {
+      color: var(--gold-light);
+    }
+
+    /* Hero Schedule Card */
+    .hero-card {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-top: 3px solid var(--gold);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      backdrop-filter: blur(12px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .hero-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .hero-card-head h2 {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .badge-gold {
+      background: var(--gold-soft);
+      color: var(--gold-light);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+    }
+
+    .schedule-list {
+      display: grid;
+      gap: 11px;
+    }
+
+    .schedule-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      background: rgba(7, 23, 38, 0.58);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+    }
+
+    .schedule-day {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #7dd3fc;
+      font-weight: 700;
+    }
+
+    .schedule-name {
+      font-weight: 700;
+      font-size: 0.94rem;
+      color: #fff;
+    }
+
+    .schedule-time {
+      font-weight: 800;
+      font-size: 0.9rem;
+      color: var(--gold-light);
+      white-space: nowrap;
+    }
+
+    .hero-card-foot {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 0.82rem;
+      color: rgba(255, 255, 255, 0.78);
+    }
+
+    /* Sections */
+    section {
+      padding: 68px 0;
+    }
+
+    section.alt-bg {
+      background: var(--surface-alt);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .sec-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 32px;
+    }
+
+    .sec-kicker {
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--sky-dark);
+      margin-bottom: 6px;
+    }
+
+    .sec-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(1.9rem, 3.2vw, 2.65rem);
+      line-height: 1.12;
+      color: var(--navy);
+      font-weight: 700;
+    }
+
+    .sec-desc {
+      max-width: 580px;
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-top: 6px;
+    }
+
+    /* Live & Cultos */
+    .live-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.85fr;
+      gap: 26px;
+      align-items: start;
+    }
+
+    .player-shell {
+      background: var(--navy-dark);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+      border: 1px solid rgba(14, 165, 233, 0.25);
+    }
+
+    .ratio-16x9 {
+      position: relative;
+      width: 100%;
+      padding-top: 56.25%;
+      background: #040d16;
+    }
+
+    .ratio-16x9 iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .player-bar {
+      padding: 16px 20px;
+      background: linear-gradient(90deg, var(--navy-dark), var(--navy));
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .player-bar strong {
+      display: block;
+      font-size: 0.96rem;
+    }
+
+    .player-bar span {
+      font-size: 0.8rem;
+      color: #bae6fd;
+    }
+
+    .info-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .info-panel h3 {
+      font-size: 1.15rem;
+      color: var(--navy);
+      margin-bottom: 10px;
+    }
+
+    .info-panel p {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-bottom: 16px;
+    }
+
+    .invite-box {
+      background: var(--surface-alt);
+      border: 1px dashed var(--sky);
+      border-radius: var(--radius-sm);
+      padding: 14px;
+      font-size: 0.86rem;
+      color: var(--navy);
+      margin-bottom: 14px;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* Filter Chips */
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+
+    .chip {
+      padding: 8px 15px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--navy);
+      font-weight: 700;
+      font-size: 0.84rem;
+      transition: all 0.18s ease;
+    }
+
+    .chip:hover {
+      border-color: var(--sky);
+      color: var(--sky-dark);
+    }
+
+    .chip.active {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+      box-shadow: 0 6px 14px rgba(11, 34, 57, 0.2);
+    }
+
+    .videos-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .video-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .video-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .video-thumb {
+      position: relative;
+      padding-top: 56.25%;
+      background: var(--navy);
+      overflow: hidden;
+    }
+
+    .video-thumb img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .day-tag {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      background: rgba(11, 34, 57, 0.88);
+      color: var(--gold-light);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+    }
+
+    .video-body {
+      padding: 16px;
+    }
+
+    .video-meta {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--sky-dark);
+      margin-bottom: 4px;
+    }
+
+    .video-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 6px;
+      line-height: 1.35;
+    }
+
+    .video-desc {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .video-actions {
+      padding: 0 16px 16px;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Escola Sabatina & Pequenos Grupos */
+    .es-top-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+      margin-bottom: 24px;
+    }
+
+    .es-pillar-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--navy);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .es-pillar-card.gold-top {
+      border-top-color: var(--gold);
+    }
+
+    .es-tag {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--sky-soft);
+      color: var(--sky-dark);
+      margin-bottom: 10px;
+    }
+
+    .es-pillar-card.gold-top .es-tag {
+      background: var(--gold-soft);
+      color: #8f6c0a;
+    }
+
+    .es-pillar-card h3 {
+      font-size: 1.2rem;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+
+    .es-pillar-card p {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .es-list {
+      list-style: none;
+      display: grid;
+      gap: 7px;
+      font-size: 0.87rem;
+      color: var(--text);
+    }
+
+    .es-list li::before {
+      content: "✦ ";
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    .es-highlight-banner {
+      background: linear-gradient(135deg, var(--navy-dark), var(--navy-mid));
+      color: #fff;
+      border-radius: var(--radius-lg);
+      padding: 24px 26px;
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      box-shadow: var(--shadow-md);
+    }
+
+    .es-highlight-banner h3 {
+      font-size: 1.18rem;
+      color: var(--gold-light);
+      margin-bottom: 4px;
+    }
+
+    .es-highlight-banner p {
+      font-size: 0.9rem;
+      color: rgba(255, 255, 255, 0.85);
+      max-width: 660px;
+    }
+
+    /* Serviços, Recursos & Parceiros */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .service-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .service-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--sky);
+    }
+
+    .service-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .service-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 11px;
+      background: var(--sky-soft);
+      color: var(--sky-dark);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1.05rem;
+      border: 1px solid rgba(14, 165, 233, 0.25);
+    }
+
+    .cat-pill {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--surface-alt);
+      color: var(--navy);
+      border: 1px solid var(--border);
+    }
+
+    .service-card h3 {
+      font-size: 1.08rem;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+
+    .service-card p {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    .service-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: var(--sky-dark);
+    }
+
+    .service-link:hover {
+      color: var(--navy);
+      text-decoration: underline;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--navy-dark);
+      color: rgba(255, 255, 255, 0.82);
+      padding: 44px 0 28px;
+      border-top: 3px solid var(--gold);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr;
+      gap: 28px;
+      margin-bottom: 28px;
+    }
+
+    footer h4 {
+      color: var(--gold-light);
+      font-size: 0.92rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 12px;
+    }
+
+    footer p, footer li {
+      font-size: 0.88rem;
+      color: rgba(255, 255, 255, 0.76);
+      list-style: none;
+      margin-bottom: 6px;
+    }
+
+    footer a:hover {
+      color: #fff;
+      text-decoration: underline;
+    }
+
+    .footer-bottom {
+      padding-top: 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.8rem;
+      color: rgba(255, 255, 255, 0.62);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      z-index: 200;
+      background: var(--navy);
+      color: #fff;
+      border: 1px solid var(--gold);
+      padding: 12px 18px;
+      border-radius: 12px;
+      box-shadow: var(--shadow-lg);
+      font-size: 0.88rem;
+      font-weight: 600;
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: all 0.24s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 960px) {
+      .hero-grid,
+      .live-grid,
+      .es-top-grid,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .videos-grid,
+      .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      nav {
+        display: none;
+        position: absolute;
+        top: 74px;
+        left: 0;
+        right: 0;
+        background: var(--navy-dark);
+        flex-direction: column;
+        align-items: stretch;
+        padding: 14px 20px 20px;
+        border-bottom: 1px solid rgba(212, 175, 55, 0.25);
+      }
+
+      nav.open {
+        display: flex;
+      }
+
+      .menu-btn {
+        display: grid;
+        place-items: center;
+      }
+
+      .videos-grid,
+      .services-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav-wrap">
+      <a href="#topo" class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M12 2v20M6 8h12M8 14l4-4 4 4" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">IASD Mangueiras</div>
+          <div class="brand-sub">Igreja Adventista do Sétimo Dia</div>
+        </div>
+      </a>
+
+      <button class="menu-btn" id="menuBtn" aria-label="Abrir menu de navegação" aria-expanded="false">☰</button>
+
+      <nav id="mainNav">
+        <a href="#cultos">Horários</a>
+        <a href="#ao-vivo">Ao Vivo &amp; Vídeos</a>
+        <a href="#escola-sabatina">Escola Sabatina &amp; PG</a>
+        <a href="#servicos">Serviços &amp; Recursos</a>
+        <a href="#ao-vivo" class="nav-cta">Assistir Agora</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero" id="topo">
+    <div class="container hero-grid">
+      <div>
+        <div class="eyebrow">
+          <span class="dot-live"></span>
+          <span>Comunidade &amp; Transmissões @IASDMangueiras</span>
+        </div>
+        <h1>Adoração, estudo bíblico e <span>comunhão em família</span> na IASD Mangueiras.</h1>
+        <p>
+          Acompanhe nossos cultos, a Escola Sabatina, os Pequenos Grupos, as transmissões ao vivo e os principais recursos da igreja em um só lugar — simples, rápido e sempre à mão.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#ao-vivo" class="btn btn-primary">▶ Acompanhar Transmissões</a>
+          <a href="#escola-sabatina" class="btn btn-gold">✦ Escola Sabatina &amp; PG</a>
+          <button type="button" class="btn btn-ghost" id="copyInviteHero">Copiar Convite</button>
+        </div>
+
+        <div class="quick-pills">
+          <span class="pill"><strong>Sábado:</strong> Escola Sabatina &amp; Culto</span>
+          <span class="pill"><strong>Quarta:</strong> Culto / PG</span>
+          <span class="pill"><strong>Domingo:</strong> Culto da Noite</span>
+        </div>
+      </div>
+
+      <aside class="hero-card" id="cultos" aria-label="Horários de culto">
+        <div class="hero-card-head">
+          <h2>Nossos Encontros</h2>
+          <span class="badge-gold">IASD Mangueiras</span>
+        </div>
+
+        <div class="schedule-list">
+          <div class="schedule-item">
+            <div>
+              <div class="schedule-day">Sábado • Manhã</div>
+              <div class="schedule-name">Escola Sabatina (Unidades de Ação)</div>
+            </div>
+            <div class="schedule-time">09:00</div>
+          </div>
+
+          <div class="schedule-item">
+            <div>
+              <div class="schedule-day">Sábado • Manhã</div>
+              <div class="schedule-name">Culto Divino</div>
+            </div>
+            <div class="schedule-time">10:30</div>
+          </div>
+
+          <div class="schedule-item">
+            <div>
+              <div class="schedule-day">Quarta-feira • Noite</div>
+              <div class="schedule-name">Culto de Oração / Pequenos Grupos</div>
+            </div>
+            <div class="schedule-time">19:30</div>
+          </div>
+
+          <div class="schedule-item">
+            <div>
+              <div class="schedule-day">Domingo • Noite</div>
+              <div class="schedule-name">Culto Evangelístico</div>
+            </div>
+            <div class="schedule-time">19:30</div>
+          </div>
+        </div>
+
+        <div class="hero-card-foot">
+          <span>Canal oficial: <strong>@IASDMangueiras</strong></span>
+          <a href="https://igrejas.adventistas.org/" target="_blank" rel="noopener noreferrer" style="color: var(--gold-light); font-weight: 700;">Encontre uma Igreja →</a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section id="ao-vivo">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">Transmissão &amp; Acervo</div>
+          <h2 class="sec-title">Ao Vivo e Cultos Gravados</h2>
+          <p class="sec-desc">
+            Assista à transmissão do canal <strong>@IASDMangueiras</strong> e filtre os cultos gravados por dia da semana (sábado, domingo e quarta-feira).
+          </p>
+        </div>
+        <a href="https://www.youtube.com/@IASDMangueiras" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
+          Abrir Canal no YouTube ↗
+        </a>
+      </div>
+
+      <div class="live-grid">
+        <div class="player-shell">
+          <div class="ratio-16x9">
+            <iframe
+              id="liveFrame"
+              src="https://www.youtube.com/embed/live_stream?channel=UCIASDMangueiras"
+              title="Transmissão ao vivo IASD Mangueiras"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowfullscreen
+            ></iframe>
+          </div>
+          <div class="player-bar">
+            <div>
+              <strong id="playerTitle">Transmissão ao Vivo • @IASDMangueiras</strong>
+              <span id="playerSub">Se não houver transmissão ativa agora, clique em um culto gravado ao lado ou abaixo.</span>
+            </div>
+            <button type="button" class="btn btn-gold btn-sm" id="resetLiveBtn">Voltar para Ao Vivo</button>
+          </div>
+        </div>
+
+        <div class="info-panel">
+          <h3>Convide alguém para o próximo culto</h3>
+          <p>
+            Compartilhe o convite da IASD Mangueiras com amigos, familiares ou visitantes de forma rápida pelo WhatsApp.
+          </p>
+          <div class="invite-box" id="inviteText">
+            Olá! Você é nosso convidado especial para participar dos encontros da IASD Mangueiras — Escola Sabatina aos sábados às 09h, Culto Divino às 10h30, Quarta às 19h30 e Domingo às 19h30. Acompanhe também em @IASDMangueiras!
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary btn-sm" id="copyInviteBtn">Copiar texto</button>
+            <a
+              id="whatsappInviteLink"
+              href="https://api.whatsapp.com/send?text=Ol%C3%A1%21%20Voc%C3%AA%20%C3%A9%20nosso%20convidado%20especial%20para%20os%20encontros%20da%20IASD%20Mangueiras%20%E2%80%94%20S%C3%A1bado%20%C3%A0s%2009h%20(Escola%20Sabatina)%20e%2010h30%20(Culto%20Divino)%2C%20Quarta%20%C3%A0s%2019h30%20e%20Domingo%20%C3%A0s%2019h30."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-outline btn-sm"
+            >
+              Enviar no WhatsApp ↗
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top: 40px;">
+        <div class="filters" role="tablist" aria-label="Filtrar cultos por dia">
+          <button type="button" class="chip active" data-day="todos">Todos os Dias</button>
+          <button type="button" class="chip" data-day="sabado">Sábado</button>
+          <button type="button" class="chip" data-day="domingo">Domingo</button>
+          <button type="button" class="chip" data-day="quarta">Quarta-feira</button>
+        </div>
+
+        <div class="videos-grid" id="videosGrid"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt-bg" id="escola-sabatina">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">Estudo Bíblico &amp; Comunhão</div>
+          <h2 class="sec-title">Escola Sabatina e Pequenos Grupos</h2>
+          <p class="sec-desc">
+            Duas faces da mesma caminhada: o estudo bíblico e missionário na igreja aos sábados integrado ao cuidado, à oração e à amizade nos Pequenos Grupos durante a semana.
+          </p>
+        </div>
+        <a
+          href="https://www.adventistas.org/pt/escolasabatina/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-primary btn-sm"
+        >
+          Lição da Escola Sabatina ↗
+        </a>
+      </div>
+
+      <div class="es-top-grid">
+        <article class="es-pillar-card">
+          <span class="es-tag">Sábado • Na Igreja</span>
+          <h3>Escola Sabatina (Unidade de Ação)</h3>
+          <p>
+            Momento de estudo sistemático da Bíblia por meio da Lição da Escola Sabatina, com foco em crescimento espiritual, missões e ofertas.
+          </p>
+          <ul class="es-list">
+            <li>Classes acolhedoras (Unidades de Ação) com diálogo e aplicação bíblica</li>
+            <li>Informativo mundial de missões e envolvimento missionário</li>
+            <li>Conexão direta com a vida do grupo durante toda a semana</li>
+          </ul>
+        </article>
+
+        <article class="es-pillar-card gold-top">
+          <span class="es-tag">Durante a Semana • Nos Lares</span>
+          <h3>Pequenos Grupos (PG)</h3>
+          <p>
+            Encontros próximos e acolhedores focados em relacionamento, oração intercessória, apoio mútuo e convite a amigos, vizinhos e familiares.
+          </p>
+          <ul class="es-list">
+            <li>Mesma família espiritual integrada à Unidade de Ação do sábado</li>
+            <li>Pedidos de oração, cuidado pastoral e aplicação prática da Palavra</li>
+            <li>Ambiente informal de comunhão e abertura para visitantes</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="es-highlight-banner">
+        <div>
+          <h3>Estude a Lição e acompanhe os estudos do @IASDMangueiras</h3>
+          <p>
+            Prepare-se durante a semana com a Lição da Escola Sabatina e assista às gravações e estudos compartilhados pelo canal da IASD Mangueiras no YouTube.
+          </p>
+        </div>
+        <div class="btn-row">
+          <a href="https://www.youtube.com/@IASDMangueiras" target="_blank" rel="noopener noreferrer" class="btn btn-gold btn-sm">
+            Ver Estudos no YouTube ↗
+          </a>
+          <a href="https://www.adventistas.org/pt/escolasabatina/" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">
+            Acessar a Lição ↗
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="servicos">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">Ecossistema Adventista &amp; Apoio Local</div>
+          <h2 class="sec-title">Serviços, Recursos e Parceiros</h2>
+          <p class="sec-desc">
+            Acesso rápido aos aplicativos, conteúdos de estudo, mídia e serviços oficiais para membros, famílias e visitantes.
+          </p>
+        </div>
+
+        <div class="filters" style="margin-bottom: 0;" role="tablist" aria-label="Filtrar serviços">
+          <button type="button" class="chip service-chip active" data-cat="todos">Todos</button>
+          <button type="button" class="chip service-chip" data-cat="dia-a-dia">Dia a Dia</button>
+          <button type="button" class="chip service-chip" data-cat="estudo-midia">Estudo &amp; Mídia</button>
+          <button type="button" class="chip service-chip" data-cat="comunidade">Visitantes &amp; Rede</button>
+        </div>
+      </div>
+
+      <div class="services-grid" id="servicesGrid"></div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>IASD Mangueiras</h4>
+          <p>
+            Igreja Adventista do Sétimo Dia — espaço de fé, estudo das Escrituras, comunhão nos Pequenos Grupos e esperança.
+          </p>
+          <p style="margin-top: 10px;">
+            Canal no YouTube: <a href="https://www.youtube.com/@IASDMangueiras" target="_blank" rel="noopener noreferrer"><strong>@IASDMangueiras</strong></a>
+          </p>
+        </div>
+
+        <div>
+          <h4>Acesso Rápido</h4>
+          <ul>
+            <li><a href="#cultos">Horários de Culto</a></li>
+            <li><a href="#escola-sabatina">Escola Sabatina &amp; Pequenos Grupos</a></li>
+            <li><a href="https://home.7me.app/port/" target="_blank" rel="noopener noreferrer">Aplicativo 7me</a></li>
+            <li><a href="https://igrejas.adventistas.org/" target="_blank" rel="noopener noreferrer">Encontre uma Igreja</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Estudo &amp; Comunicação</h4>
+          <ul>
+            <li><a href="https://cpbplay.com.br/" target="_blank" rel="noopener noreferrer">CPB Play</a></li>
+            <li><a href="https://www.adventistas.org/pt/espiritodeprofecia/" target="_blank" rel="noopener noreferrer">Espírito de Profecia (Ellen G. White)</a></li>
+            <li><a href="https://www.novotempo.com/" target="_blank" rel="noopener noreferrer">TV e Rádio Novo Tempo</a></li>
+            <li><a href="https://www.cpb.com.br/" target="_blank" rel="noopener noreferrer">Casa Publicadora Brasileira (CPB)</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>IASD Mangueiras • Feito para informar, acolher e edificar.</span>
+        <span>Paleta: #0b2239 • #0ea5e9 • #d4af37</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    // Atualize os IDs dos vídeos do YouTube conforme os cultos reais do canal @IASDMangueiras
+    const VIDEOS = [
+      {
+        id: "SXpShLuJSQo",
+        day: "sabado",
+        dayLabel: "Sábado • Escola Sabatina",
+        date: "Estudo da Lição",
+        title: "Escola Sabatina — Estudo Bíblico e Lição",
+        desc: "Estudo da Lição da Escola Sabatina compartilhado no canal @IASDMangueiras."
+      },
+      {
+        id: "FnXeme3iOQ4",
+        day: "sabado",
+        dayLabel: "Sábado • Culto Divino",
+        date: "04/04/2026",
+        title: "Escola Sabatina e Culto Divino — Sábado",
+        desc: "Transmissão e mensagem de sábado da IASD Mangueiras."
+      },
+      {
+        id: "dQw4w9WgXcQ",
+        day: "domingo",
+        dayLabel: "Domingo • Culto da Noite",
+        date: "Atualize o ID do domingo",
+        title: "Culto Evangelístico de Domingo",
+        desc: "Substitua este ID pelo ID real do culto de domingo no canal @IASDMangueiras."
+      },
+      {
+        id: "dQw4w9WgXcQ",
+        day: "quarta",
+        dayLabel: "Quarta-feira • Oração / PG",
+        date: "Atualize o ID da quarta",
+        title: "Culto de Quarta-feira / Pequeno Grupo",
+        desc: "Substitua este ID pelo ID real do culto de quarta-feira no canal @IASDMangueiras."
+      }
+    ];
+
+    const SERVICES = [
+      {
+        cat: "dia-a-dia",
+        catLabel: "Dia a Dia",
+        icon: "7",
+        title: "7me",
+        desc: "Aplicativo da igreja para acompanhar horários, pedidos de oração, dízimos e ofertas, chamada e novidades da comunidade.",
+        url: "https://home.7me.app/port/",
+        cta: "Acessar o 7me"
+      },
+      {
+        cat: "dia-a-dia",
+        catLabel: "Dia a Dia",
+        icon: "📖",
+        title: "Lição da Escola Sabatina",
+        desc: "Guia de estudo diário da Bíblia para preparar a Unidade de Ação do sábado e o encontro do Pequeno Grupo na semana.",
+        url: "https://www.adventistas.org/pt/escolasabatina/",
+        cta: "Abrir a Lição"
+      },
+      {
+        cat: "estudo-midia",
+        catLabel: "Estudo & Mídia",
+        icon: "▶",
+        title: "CPB Play",
+        desc: "Plataforma de streaming com séries, documentários, podcasts, músicas e conteúdos cristãos para toda a família.",
+        url: "https://cpbplay.com.br/",
+        cta: "Explorar CPB Play"
+      },
+      {
+        cat: "estudo-midia",
+        catLabel: "Estudo & Mídia",
+        icon: "✦",
+        title: "Espírito de Profecia (Ellen G. White)",
+        desc: "Recursos, estudos, biografia e materiais sobre o Espírito de Profecia e os escritos de Ellen G. White.",
+        url: "https://www.adventistas.org/pt/espiritodeprofecia/",
+        cta: "Conhecer Recursos"
+      },
+      {
+        cat: "estudo-midia",
+        catLabel: "Estudo & Mídia",
+        icon: "NT",
+        title: "Novo Tempo",
+        desc: "Programação de TV, rádio, estudos bíblicos e conteúdos de esperança para o dia a dia.",
+        url: "https://www.novotempo.com/",
+        cta: "Visitar Novo Tempo"
+      },
+      {
+        cat: "comunidade",
+        catLabel: "Visitantes & Rede",
+        icon: "📍",
+        title: "Encontre uma Igreja",
+        desc: "Localize igrejas adventistas próximas para visitantes, novos moradores ou membros em viagem.",
+        url: "https://igrejas.adventistas.org/",
+        cta: "Buscar Igreja"
+      },
+      {
+        cat: "comunidade",
+        catLabel: "Visitantes & Rede",
+        icon: "📚",
+        title: "Casa Publicadora Brasileira (CPB)",
+        desc: "Livros, Bíblias, lições e materiais editoriais para estudo pessoal, família e ministérios.",
+        url: "https://www.cpb.com.br/",
+        cta: "Visitar a CPB"
+      },
+      {
+        cat: "comunidade",
+        catLabel: "Visitantes & Rede",
+        icon: "🌐",
+        title: "Portal Adventistas.org",
+        desc: "Informações institucionais, crenças fundamentais, projetos sociais e notícias da igreja.",
+        url: "https://www.adventistas.org/pt/",
+        cta: "Acessar Adventistas.org"
+      },
+      {
+        cat: "dia-a-dia",
+        catLabel: "Dia a Dia",
+        icon: "🤝",
+        title: "Pequenos Grupos & Oração",
+        desc: "Participe de um Pequeno Grupo durante a semana ou envie seu pedido de oração para a igreja interceder.",
+        url: "#escola-sabatina",
+        cta: "Saiba como participar",
+        internal: true
+      }
+    ];
+
+    const videosGrid = document.getElementById("videosGrid");
+    const servicesGrid = document.getElementById("servicesGrid");
+    const liveFrame = document.getElementById("liveFrame");
+    const playerTitle = document.getElementById("playerTitle");
+    const playerSub = document.getElementById("playerSub");
+    const toast = document.getElementById("toast");
+
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => toast.classList.remove("show"), 2600);
+    }
+
+    function renderVideos(filterDay = "todos") {
+      const filtered = filterDay === "todos"
+        ? VIDEOS
+        : VIDEOS.filter((v) => v.day === filterDay);
+
+      videosGrid.innerHTML = filtered.map((v) => `
+        <article class="video-card">
+          <div>
+            <div class="video-thumb">
+              <span class="day-tag">${v.dayLabel}</span>
+              <img
+                src="https://img.youtube.com/vi/${v.id}/hqdefault.jpg"
+                alt="${v.title}"
+                loading="lazy"
+              />
+            </div>
+            <div class="video-body">
+              <div class="video-meta">${v.date}</div>
+              <h3 class="video-title">${v.title}</h3>
+              <p class="video-desc">${v.desc}</p>
+            </div>
+          </div>
+          <div class="video-actions">
+            <button
+              type="button"
+              class="btn btn-primary btn-sm"
+              onclick="playVideo('${v.id}', '${v.title.replace(/'/g, "\'")}', '${v.dayLabel.replace(/'/g, "\'")}')"
+            >
+              Assistir aqui
+            </button>
+            <a
+              href="https://www.youtube.com/watch?v=${v.id}"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-outline btn-sm"
+            >
+              YouTube ↗
+            </a>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    window.playVideo = function (id, title, label) {
+      liveFrame.src = `https://www.youtube.com/embed/${id}?autoplay=1`;
+      playerTitle.textContent = title;
+      playerSub.textContent = label;
+      document.getElementById("ao-vivo").scrollIntoView({ behavior: "smooth" });
+      showToast("Carregando vídeo no player...");
+    };
+
+    document.getElementById("resetLiveBtn").addEventListener("click", () => {
+      liveFrame.src = "https://www.youtube.com/embed/live_stream?channel=UCIASDMangueiras";
+      playerTitle.textContent = "Transmissão ao Vivo • @IASDMangueiras";
+      playerSub.textContent = "Se não houver transmissão ativa agora, clique em um culto gravado ao lado ou abaixo.";
+      showToast("Player redefinido para transmissão ao vivo.");
+    });
+
+    document.querySelectorAll(".chip[data-day]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".chip[data-day]").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderVideos(btn.dataset.day);
+      });
+    });
+
+    function renderServices(filterCat = "todos") {
+      const filtered = filterCat === "todos"
+        ? SERVICES
+        : SERVICES.filter((s) => s.cat === filterCat);
+
+      servicesGrid.innerHTML = filtered.map((s) => `
+        <article class="service-card">
+          <div>
+            <div class="service-top">
+              <div class="service-icon" aria-hidden="true">${s.icon}</div>
+              <span class="cat-pill">${s.catLabel}</span>
+            </div>
+            <h3>${s.title}</h3>
+            <p>${s.desc}</p>
+          </div>
+          <a
+            href="${s.url}"
+            ${s.internal ? "" : 'target="_blank" rel="noopener noreferrer"'}
+            class="service-link"
+          >
+            ${s.cta} ${s.internal ? "→" : "↗"}
+          </a>
+        </article>
+      `).join("");
+    }
+
+    document.querySelectorAll(".service-chip").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".service-chip").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderServices(btn.dataset.cat);
+      });
+    });
+
+    const inviteText = document.getElementById("inviteText").textContent.trim();
+    async function copyInvite() {
+      try {
+        await navigator.clipboard.writeText(inviteText);
+        showToast("Convite copiado para a área de transferência!");
+      } catch {
+        showToast("Selecione e copie o texto do convite.");
+      }
+    }
+
+    document.getElementById("copyInviteBtn").addEventListener("click", copyInvite);
+    document.getElementById("copyInviteHero").addEventListener("click", copyInvite);
+
+    const menuBtn = document.getElementById("menuBtn");
+    const mainNav = document.getElementById("mainNav");
+    menuBtn.addEventListener("click", () => {
+      const isOpen = mainNav.classList.toggle("open");
+      menuBtn.setAttribute("aria-expanded", String(isOpen));
+    });
+
+    mainNav.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        mainNav.classList.remove("open");
+        menuBtn.setAttribute("aria-expanded", "false");
+      });
+    });
+
+    renderVideos("todos");
+    renderServices("todos");
+  </script>
+</body>
+</html>
