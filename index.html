@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IASD Mangueiras | Igreja Adventista do Sétimo Dia</title>
+    <meta name="description" content="Site oficial da Igreja Adventista do Sétimo Dia - Mangueiras. Confira nossos horários de culto, transmissões ao vivo, vídeos e recursos bíblicos.">
+    
+    <!-- Google Fonts: Plus Jakarta Sans e Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Configuração personalizada do Tailwind com a paleta institucional IASD -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        iasd: {
+                            navy: '#002A4E',
+                            deep: '#0F2C59',
+                            blue: '#0077B6',
+                            cyan: '#1E88E5',
+                            gold: '#D97706',
+                            amber: '#F59E0B',
+                            light: '#F8FAFC'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        /* Ajustes finos de tipografia e animações suaves */
+        h1, h2, h3, h4, .font-display {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        
+        .hero-pattern {
+            background-color: #002A4E;
+            background-image: 
+                radial-gradient(at 85% 15%, rgba(0, 119, 182, 0.45) 0px, transparent 55%),
+                radial-gradient(at 15% 85%, rgba(217, 119, 6, 0.22) 0px, transparent 50%),
+                linear-gradient(135deg, #002A4E 0%, #0F2C59 60%, #063966 100%);
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(10px);
+        }
+
+        @keyframes pulse-ring {
+            0% { transform: scale(0.85); opacity: 0.9; }
+            70% { transform: scale(1.8); opacity: 0; }
+            100% { transform: scale(1.8); opacity: 0; }
+        }
+        .live-dot::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 9999px;
+            background-color: #EF4444;
+            animation: pulse-ring 1.8s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+        }
+    </style>
+</head>
+<body class="bg-iasd-light text-slate-800 antialiased selection:bg-iasd-blue selection:text-white">
+
+    <!-- ===================================================================== -->
+    <!-- BARRA DE NAVEGAÇÃO FIXA (NAVBAR)                                      -->
+    <!-- ===================================================================== -->
+    <header class="fixed top-0 inset-x-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-sm transition-all">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                
+                <!-- Logotipo Institucional Estilizado IASD Mangueiras -->
+                <a href="#inicio" class="flex items-center gap-3 group focus:outline-none">
+                    <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-iasd-navy to-iasd-blue flex items-center justify-center shadow-md group-hover:scale-105 transition-transform">
+                        <!-- Ícone Vetorial Estilizado (Bíblia Aberta, Chama e Cruz) -->
+                        <svg class="w-7 h-7 text-white" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Chama superior -->
+                            <path d="M18 4C18 4 22.5 8.8 22.5 12.8C22.5 15.3 20.5 17.3 18 17.3C15.5 17.3 13.5 15.3 13.5 12.8C13.5 10.6 15.2 8.2 16.5 6.8C16.2 8.5 17.1 9.8 18 10.2C17.5 8.2 18 4 18 4Z" fill="#F59E0B"/>
+                            <!-- Cruz central -->
+                            <path d="M18 12V27M13.5 17.5H22.5" stroke="white" stroke-width="2.2" stroke-linecap="round"/>
+                            <!-- Bíblia aberta na base -->
+                            <path d="M7 24.5C10.5 23.2 14.5 24.2 18 26.8C21.5 24.2 25.5 23.2 29 24.5V30.5C25.5 29.2 21.5 30.2 18 32.5C14.5 30.2 10.5 29.2 7 30.5V24.5Z" stroke="white" stroke-width="2" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-display font-extrabold text-lg sm:text-xl text-iasd-navy leading-tight tracking-tight">IASD Mangueiras</span>
+                        <span class="text-[11px] font-medium text-slate-500 uppercase tracking-wider">Igreja Adventista do Sétimo Dia</span>
+                    </div>
+                </a>
+
+                <!-- Links de Navegação Desktop -->
+                <nav class="hidden lg:flex items-center gap-7">
+                    <a href="#inicio" class="text-sm font-semibold text-slate-600 hover:text-iasd-blue transition-colors">Início</a>
+                    <a href="#aovivo" class="text-sm font-semibold text-slate-600 hover:text-iasd-blue transition-colors">Ao Vivo & Vídeos</a>
+                    <a href="#horarios" class="text-sm font-semibold text-slate-600 hover:text-iasd-blue transition-colors">Horários</a>
+                    <a href="#parceiros" class="text-sm font-semibold text-slate-600 hover:text-iasd-blue transition-colors">Recursos & Parceiros</a>
+                    <a href="#localizacao" class="text-sm font-semibold text-slate-600 hover:text-iasd-blue transition-colors">Localização</a>
+                </nav>
+
+                <!-- Botão Destaque Ao Vivo + Menu Mobile -->
+                <div class="flex items-center gap-3">
+                    <a href="#aovivo" class="inline-flex items-center gap-2.5 bg-iasd-navy hover:bg-iasd-blue text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-full shadow-md hover:shadow-lg transition-all">
+                        <span class="relative flex h-2.5 w-2.5 live-dot">
+                            <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-red-500"></span>
+                        </span>
+                        <span>Assistir Ao Vivo</span>
+                    </a>
+
+                    <!-- Botão Hambúrguer Mobile -->
+                    <button id="mobile-menu-btn" type="button" aria-label="Abrir menu" class="lg:hidden p-2.5 rounded-xl text-slate-700 hover:bg-slate-100 focus:outline-none">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menu Dropdown Responsivo (Mobile) -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-slate-100 px-4 pt-3 pb-6 space-y-2 shadow-xl">
+            <a href="#inicio" class="mobile-link block px-4 py-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-slate-50 hover:text-iasd-blue">Início</a>
+            <a href="#aovivo" class="mobile-link block px-4 py-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-slate-50 hover:text-iasd-blue">Ao Vivo & Cultos Gravados</a>
+            <a href="#horarios" class="mobile-link block px-4 py-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-slate-50 hover:text-iasd-blue">Horários de Culto</a>
+            <a href="#parceiros" class="mobile-link block px-4 py-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-slate-50 hover:text-iasd-blue">Recursos & Parceiros</a>
+            <a href="#localizacao" class="mobile-link block px-4 py-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-slate-50 hover:text-iasd-blue">Localização & Contato</a>
+        </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- 1. HERO SECTION (BOAS-VINDAS)                                         -->
+    <!-- ===================================================================== -->
+    <section id="inicio" class="hero-pattern relative pt-32 pb-20 lg:pt-44 lg:pb-32 overflow-hidden text-white">
+        <!-- Elementos decorativos de fundo -->
+        <div class="absolute inset-0 opacity-10 pointer-events-none">
+            <svg class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <pattern id="grid-pattern" width="40" height="40" patternUnits="userSpaceOnUse">
+                        <path d="M 40 0 L 0 0 0 40" fill="none" stroke="white" stroke-width="1"/>
+                    </pattern>
+                </defs>
+                <rect width="100%" height="100%" fill="url(#grid-pattern)" />
+            </svg>
+        </div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl">
+                <!-- Tag Superior -->
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/20 backdrop-blur-sm text-amber-300 text-xs sm:text-sm font-semibold mb-6">
+                    <i data-lucide="sparkles" class="w-4 h-4"></i>
+                    <span>Comunidade de Fé &bull; @IASDMangueiras</span>
+                </div>
+
+                <!-- Título Principal -->
+                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.12] mb-6">
+                    Bem-vindo à <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-amber-400 to-yellow-200">IASD Mangueiras</span>
+                </h1>
+
+                <!-- Subtítulo Acolhedor -->
+                <p class="text-lg sm:text-xl text-slate-200 leading-relaxed mb-9 max-w-2xl font-normal">
+                    Uma família de fé, esperança e amor aguardando por você. Participe dos nossos cultos presenciais ou acompanhe nossas mensagens ao vivo pelo YouTube.
+                </p>
+
+                <!-- Botões Principais de Ação -->
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
+                    <a href="https://www.youtube.com/c/iasdmangueiras/live" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-3 bg-iasd-amber hover:bg-amber-500 text-iasd-navy font-bold text-base px-7 py-4 rounded-2xl shadow-lg shadow-amber-950/30 transition-all hover:-translate-y-0.5">
+                        <i data-lucide="radio" class="w-5 h-5 text-red-700"></i>
+                        <span>Assistir Culto ao Vivo</span>
+                    </a>
+
+                    <a href="#horarios" class="inline-flex items-center justify-center gap-2.5 bg-white/10 hover:bg-white/20 text-white border border-white/25 font-semibold text-base px-7 py-4 rounded-2xl backdrop-blur-sm transition-all">
+                        <i data-lucide="calendar-clock" class="w-5 h-5 text-sky-300"></i>
+                        <span>Horários de Culto</span>
+                    </a>
+                </div>
+
+                <!-- Mini Destaques Rápidos -->
+                <div class="mt-12 pt-8 border-t border-white/15 grid grid-cols-2 sm:grid-cols-3 gap-6 text-sm">
+                    <div>
+                        <p class="text-sky-300 font-semibold">Culto de Sábado</p>
+                        <p class="text-white/90 mt-0.5">09h00 &bull; Escola Sabatina e Culto</p>
+                    </div>
+                    <div>
+                        <p class="text-sky-300 font-semibold">Quarta & Domingo</p>
+                        <p class="text-white/90 mt-0.5">19h30 &bull; Oração e Evangelismo</p>
+                    </div>
+                    <div class="col-span-2 sm:col-span-1">
+                        <p class="text-amber-300 font-semibold">Canal Oficial</p>
+                        <a href="https://www.youtube.com/c/iasdmangueiras" target="_blank" rel="noopener noreferrer" class="text-white/90 hover:text-white underline decoration-amber-400/60 underline-offset-4 mt-0.5 inline-block">
+                            youtube.com/c/iasdmangueiras
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 2. SEÇÃO AO VIVO & CULTOS GRAVADOS (YOUTUBE @IASDMANGUEIRAS)           -->
+    <!-- ===================================================================== -->
+    <section id="aovivo" class="py-20 lg:py-24 bg-white border-b border-slate-200/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Cabeçalho da Seção -->
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+                <div>
+                    <span class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-iasd-blue bg-sky-50 px-3 py-1.5 rounded-lg mb-3">
+                        <i data-lucide="youtube" class="w-4 h-4 text-red-600"></i>
+                        Canal Oficial @IASDMangueiras
+                    </span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-iasd-navy tracking-tight">
+                        Transmissão Ao Vivo & Cultos Gravados
+                    </h2>
+                    <p class="text-slate-600 mt-2 max-w-2xl text-base">
+                        Acompanhe nossos cultos em tempo real ou reveja as mensagens pregadas em nossa igreja a qualquer hora.
+                    </p>
+                </div>
+
+                <a href="https://www.youtube.com/c/iasdmangueiras?sub_confirmation=1" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2.5 bg-red-600 hover:bg-red-700 text-white font-bold text-sm px-5 py-3.5 rounded-xl shadow-sm transition-all shrink-0">
+                    <i data-lucide="youtube" class="w-5 h-5"></i>
+                    <span>Inscrever-se no Canal (@IASDMangueiras)</span>
+                </a>
+            </div>
+
+            <!-- Card Principal da Transmissão Ao Vivo -->
+            <div class="bg-slate-900 rounded-3xl overflow-hidden shadow-2xl border border-slate-800 mb-14">
+                <div class="grid lg:grid-cols-12">
+                    
+                    <!-- Área do Player / Fallback Visual -->
+                    <div class="lg:col-span-8 relative bg-slate-950 aspect-video flex flex-col items-center justify-center p-6 text-center overflow-hidden">
+                        <!-- 
+                            DICA PARA O ADMINISTRADOR DO SITE:
+                            Quando quiser fixar um vídeo específico do YouTube direto nesta tela, basta substituir
+                            o bloco abaixo por um iframe do YouTube usando o ID do vídeo, por exemplo:
+                            <iframe class="w-full h-full absolute inset-0" src="https://www.youtube.com/embed/SEU_ID_AQUI" frameborder="0" allowfullscreen></iframe>
+                        -->
+                        <div id="player-container" class="w-full h-full flex flex-col items-center justify-center relative z-10">
+                            <div class="w-20 h-20 rounded-full bg-red-600/20 border border-red-500/40 flex items-center justify-center mb-5 shadow-lg">
+                                <a href="https://www.youtube.com/c/iasdmangueiras/live" target="_blank" rel="noopener noreferrer" aria-label="Abrir transmissão ao vivo no YouTube" class="w-14 h-14 rounded-full bg-red-600 hover:bg-red-500 text-white flex items-center justify-center transition-transform hover:scale-110 shadow-md">
+                                    <i data-lucide="play" class="w-7 h-7 fill-white ml-0.5"></i>
+                                </a>
+                            </div>
+                            <h3 class="text-white font-display font-bold text-xl sm:text-2xl mb-2">
+                                Culto Ao Vivo &bull; IASD Mangueiras
+                            </h3>
+                            <p class="text-slate-300 text-sm sm:text-base max-w-md mb-6">
+                                Clique no botão abaixo para acessar diretamente a sala de transmissão ao vivo oficial no YouTube.
+                            </p>
+                            <a href="https://www.youtube.com/c/iasdmangueiras/live" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-white text-iasd-navy hover:bg-amber-400 font-bold text-sm px-6 py-3 rounded-xl transition-colors shadow-md">
+                                <span>Abrir Transmissão no YouTube</span>
+                                <i data-lucide="external-link" class="w-4 h-4"></i>
+                            </a>
+                        </div>
+
+                        <!-- Fundo decorativo sutil do player -->
+                        <div class="absolute inset-0 bg-gradient-to-tr from-iasd-navy/80 via-slate-900/60 to-iasd-blue/30 pointer-events-none"></div>
+                    </div>
+
+                    <!-- Painel Lateral de Informações da Live -->
+                    <div class="lg:col-span-4 p-6 sm:p-8 flex flex-col justify-between bg-gradient-to-b from-iasd-navy to-slate-900 text-white">
+                        <div>
+                            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-500/20 border border-red-500/40 text-red-300 text-xs font-bold tracking-wider uppercase mb-4">
+                                <span class="w-2 h-2 rounded-full bg-red-500 animate-ping"></span>
+                                Transmissão Oficial
+                            </div>
+                            <h3 class="text-2xl font-bold mb-3">Adore conosco onde você estiver</h3>
+                            <p class="text-slate-300 text-sm leading-relaxed mb-6">
+                                Transmitimos nossos cultos de Sábado pela manhã, Domingo à noite e Quarta-feira de oração diretamente pelo nosso canal oficial.
+                            </p>
+
+                            <div class="space-y-3 text-sm text-slate-200 bg-white/5 p-4 rounded-2xl border border-white/10">
+                                <div class="flex items-center gap-3">
+                                    <i data-lucide="bell-ring" class="w-4 h-4 text-amber-400 shrink-0"></i>
+                                    <span>Ative o sininho no canal para ser avisado quando a live começar.</span>
+                                </div>
+                                <div class="flex items-center gap-3">
+                                    <i data-lucide="message-circle-heart" class="w-4 h-4 text-sky-400 shrink-0"></i>
+                                    <span>Deixe seu pedido de oração e saudação no chat ao vivo.</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-8 pt-6 border-t border-white/10 flex flex-col gap-3">
+                            <a href="https://www.youtube.com/c/iasdmangueiras/live" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 bg-iasd-amber hover:bg-amber-500 text-iasd-navy font-bold py-3.5 px-5 rounded-xl transition-all">
+                                <i data-lucide="tv" class="w-4 h-4"></i>
+                                <span>Ir para a Live Agora</span>
+                            </a>
+                            <a href="https://www.youtube.com/c/iasdmangueiras/videos" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/15 text-white font-semibold py-3 px-5 rounded-xl text-sm transition-all">
+                                <span>Ver Todos os Vídeos Gravados</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cultos Recentes & Séries (Com Filtro por Dia) -->
+            <div>
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+                    <h3 class="text-2xl font-bold text-iasd-navy">Cultos Recentes & Séries</h3>
+                    
+                    <!-- Botões de Filtro -->
+                    <div class="inline-flex flex-wrap gap-2 bg-slate-100 p-1.5 rounded-xl" role="tablist">
+                        <button type="button" data-filter="todos" class="video-filter-btn active px-4 py-2 rounded-lg text-xs sm:text-sm font-bold bg-white text-iasd-navy shadow-sm transition-all">
+                            Todos
+                        </button>
+                        <button type="button" data-filter="sabado" class="video-filter-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-iasd-navy transition-all">
+                            Sábado
+                        </button>
+                        <button type="button" data-filter="quarta" class="video-filter-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-iasd-navy transition-all">
+                            Quarta-feira
+                        </button>
+                        <button type="button" data-filter="domingo" class="video-filter-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-iasd-navy transition-all">
+                            Domingo
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Grid de Cards de Vídeos Gravados -->
+                <div id="videos-grid" class="grid md:grid-cols-3 gap-7">
+                    
+                    <!-- Card Vídeo 1: Sábado -->
+                    <article data-category="sabado" class="video-card group bg-white rounded-2xl border border-slate-200/90 overflow-hidden shadow-sm hover:shadow-xl transition-all flex flex-col">
+                        <div class="relative aspect-video bg-gradient-to-br from-iasd-navy to-iasd-blue flex items-center justify-center p-6 overflow-hidden">
+                            <div class="absolute top-3 left-3 bg-iasd-amber text-iasd-navy text-xs font-extrabold px-3 py-1 rounded-full">
+                                SÁBADO &bull; CULTO DIVINO
+                            </div>
+                            <a href="https://www.youtube.com/c/iasdmangueiras/videos" target="_blank" rel="noopener noreferrer" aria-label="Assistir Culto Divino de Sábado" class="w-14 h-14 rounded-full bg-white/95 text-iasd-navy flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
+                                <i data-lucide="play" class="w-6 h-6 fill-iasd-navy ml-0.5"></i>
+                            </a>
+                        </div>
+                        <div class="p-6 flex-1 flex flex-col justify-between">
+                            <div>
+                                <h4 class="font-bold text-lg text-iasd-navy group-hover:text-iasd-blue transition-colors mb-2">
+                                    Culto Divino de Adoração
+                                </h4>
+                                <p class="text-slate-600 text-sm leading-relaxed mb-4">
+                                    Louvores congregacionais, mensagens musicais e a pregação da Palavra de Deus no santo sábado.
+                                </p>
+                            </div>
+                            <a href="https://www.youtube.com/c/iasdmangueiras/videos" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-sm font-bold text-iasd-blue hover:text-iasd-navy transition-colors">
+                                <span>Assistir no YouTube</span>
+                                <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Card Vídeo 2: Sábado (Escola Sabatina) -->
+                    <article data-category="sabado" class="video-card group bg-white rounded-2xl border border-slate-200/90 overflow-hidden shadow-sm hover:shadow-xl transition-all flex flex-col">
+                        <div class="relative aspect-video bg-gradient-to-br from-sky-800 to-cyan-600 flex items-center justify-center p-6 overflow-hidden">
+                            <div class="absolute top-3 left-3 bg-white/95 text-iasd-navy text-xs font-extrabold px-3 py-1 rounded-full">
+                                SÁBADO &bull; ESCOLA SABATINA
+                            </div>
+                            <a href="https://www.youtube.com/c/iasdmangueiras/videos" target="_blank" rel="noopener noreferrer" aria-label="Assistir Escola Sabatina" class="w-14 h-14 rounded-full bg-white/95 text-iasd-navy flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
+                                <i data-lucide="book-open" class="w-6 h-6 text-iasd-navy"></i>
+                            </a>
+                        </div>
+                        <div class="p-6 flex-1 flex flex-col justify-between">
+                            <div>
+                                <h4 class="font-bold text-lg text-iasd-navy group-hover:text-iasd-blue transition-colors mb-2">
+                                    Recapitulação da Lição & Missão
+                                </h4>
+                                <p class="text-slate-600 text-sm leading-relaxed mb-4">
+                                    Estudo aprofundado da Lição da Escola Sabatina, testemunhos missionários e comunhão da igreja.
+                                </p>
+                            </div>
+                            <a href="https://www.youtube.com/c/iasdmangueiras/videos" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-sm font-bold text-iasd-blue hover:text-iasd-navy transition-colors">
+                                <span>Assistir no YouTube</span>
+                                <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Card Vídeo 3: Quarta / Domingo -->
+                    <article data-category="quarta domingo" class="video-card group bg-white rounded-2xl border border-slate-200/90 overflow-hidden shadow-sm hover:shadow-xl transition-all flex flex-col">
+                        <div class="relative aspect-video bg-gradient-to-br from-slate-800 to-iasd-deep flex items-center justify-center p-6 overflow-hidden">
+                            <div class="absolute top-3 left-3 bg-sky-400 text-iasd-navy text-xs font-extrabold px-3 py-1 rounded-full">
+                                QUARTA & DOMINGO
+                            </div>
+                            <a href="https://www.youtube.com/c/iasdmangueiras/streams" target="_blank" rel="noopener noreferrer" aria-label="Assistir Cultos de Oração e Evangelismo" class="w-14 h-14 rounded-full bg-white/95 text-iasd-navy flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
+                                <i data-lucide="flame" class="w-6 h-6 text-iasd-gold"></i>
+                            </a>
+                        </div>
+                        <div class="p-6 flex-1 flex flex-col justify-between">
+                            <div>
+                                <h4 class="font-bold text-lg text-iasd-navy group-hover:text-iasd-blue transition-colors mb-2">
+                                    Quarta de Poder & Culto da Família
+                                </h4>
+                                <p class="text-slate-600 text-sm leading-relaxed mb-4">
+                                    Momentos especiais de intercessão, fortalecimento espiritual e mensagens de esperança para o lar.
+                                </p>
+                            </div>
+                            <a href="https://www.youtube.com/c/iasdmangueiras/streams" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-sm font-bold text-iasd-blue hover:text-iasd-navy transition-colors">
+                                <span>Ver Transmissões Salvas</span>
+                                <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                            </a>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 3. SEÇÃO NOSSOS HORÁRIOS DE CULTO                                     -->
+    <!-- ===================================================================== -->
+    <section id="horarios" class="py-20 lg:py-24 bg-iasd-light">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <span class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-iasd-gold bg-amber-100/80 px-3.5 py-1.5 rounded-lg mb-3">
+                    <i data-lucide="clock" class="w-4 h-4"></i>
+                    Programação Semanal
+                </span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-iasd-navy tracking-tight">
+                    Nossos Horários de Culto
+                </h2>
+                <p class="text-slate-600 mt-3 text-base">
+                    Você e sua família são nossos convidados especiais. Escolha um dia e venha adorar a Deus conosco.
+                </p>
+            </div>
+
+            <!-- Grid dos 3 Dias de Culto -->
+            <div class="grid lg:grid-cols-3 gap-8 items-stretch">
+                
+                <!-- Card Sábado (Destaque Principal) -->
+                <div class="relative bg-white rounded-3xl p-8 border-2 border-iasd-amber shadow-xl shadow-amber-900/5 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-6">
+                            <span class="inline-flex items-center gap-1.5 bg-iasd-amber text-iasd-navy text-xs font-extrabold uppercase tracking-wider px-3.5 py-1.5 rounded-full">
+                                <i data-lucide="sun" class="w-3.5 h-3.5"></i>
+                                Dia do Senhor
+                            </span>
+                            <span class="text-xs font-semibold text-slate-400">Manhã</span>
+                        </div>
+
+                        <h3 class="text-2xl font-extrabold text-iasd-navy mb-6">Sábado</h3>
+
+                        <div class="space-y-5">
+                            <div class="p-4 rounded-2xl bg-amber-50/70 border border-amber-200/70">
+                                <div class="flex items-center justify-between mb-1">
+                                    <span class="font-extrabold text-iasd-navy text-lg">09h00</span>
+                                    <span class="text-xs font-bold text-iasd-gold bg-white px-2.5 py-0.5 rounded-md border border-amber-200">Estudo Bíblico</span>
+                                </div>
+                                <p class="font-bold text-slate-800">Escola Sabatina</p>
+                                <p class="text-xs text-slate-600 mt-1">Classes para adultos, jovens, juvenis, primários e rol do berço.</p>
+                            </div>
+
+                            <div class="p-4 rounded-2xl bg-sky-50/80 border border-sky-200/70">
+                                <div class="flex items-center justify-between mb-1">
+                                    <span class="font-extrabold text-iasd-navy text-lg">10h30</span>
+                                    <span class="text-xs font-bold text-iasd-blue bg-white px-2.5 py-0.5 rounded-md border border-sky-200">Adoração</span>
+                                </div>
+                                <p class="font-bold text-slate-800">Culto Divino</p>
+                                <p class="text-xs text-slate-600 mt-1">Louvor, adoração congregacional e pregação bíblica.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-8 pt-5 border-t border-slate-100">
+                        <a href="#localizacao" class="w-full inline-flex items-center justify-center gap-2 bg-iasd-navy hover:bg-iasd-blue text-white font-bold text-sm py-3.5 px-5 rounded-xl transition-colors">
+                            <i data-lucide="map-pin" class="w-4 h-4 text-amber-400"></i>
+                            <span>Ver Endereço da Igreja</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Card Domingo -->
+                <div class="bg-white rounded-3xl p-8 border border-slate-200/90 shadow-sm hover:shadow-lg transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-6">
+                            <span class="inline-flex items-center gap-1.5 bg-sky-100 text-iasd-blue text-xs font-extrabold uppercase tracking-wider px-3.5 py-1.5 rounded-full">
+                                <i data-lucide="heart-handshake" class="w-3.5 h-3.5"></i>
+                                Família & Esperança
+                            </span>
+                            <span class="text-xs font-semibold text-slate-400">Noite</span>
+                        </div>
+
+                        <h3 class="text-2xl font-extrabold text-iasd-navy mb-6">Domingo</h3>
+
+                        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200/70">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="font-extrabold text-iasd-navy text-2xl">19h30</span>
+                                <span class="text-xs font-bold text-iasd-blue bg-white px-2.5 py-1 rounded-md border border-slate-200">Evangelismo</span>
+                            </div>
+                            <p class="font-bold text-slate-800 text-base">Culto Evangelístico & Família</p>
+                            <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+                                Uma noite acolhedora com músicas inspiradoras e mensagens práticas da Bíblia para fortalecer seu lar e renovar sua esperança.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="mt-8 pt-5 border-t border-slate-100">
+                        <button type="button" onclick="copiarLembrete('Culto de Domingo - IASD Mangueiras às 19h30')" class="w-full inline-flex items-center justify-center gap-2 bg-slate-100 hover:bg-slate-200 text-iasd-navy font-bold text-sm py-3.5 px-5 rounded-xl transition-colors">
+                            <i data-lucide="calendar-plus" class="w-4 h-4 text-iasd-blue"></i>
+                            <span>Copiar Horário para Convidar</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Card Quarta-feira -->
+                <div class="bg-white rounded-3xl p-8 border border-slate-200/90 shadow-sm hover:shadow-lg transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-6">
+                            <span class="inline-flex items-center gap-1.5 bg-indigo-100 text-indigo-800 text-xs font-extrabold uppercase tracking-wider px-3.5 py-1.5 rounded-full">
+                                <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                                Intercessão
+                            </span>
+                            <span class="text-xs font-semibold text-slate-400">Noite</span>
+                        </div>
+
+                        <h3 class="text-2xl font-extrabold text-iasd-navy mb-6">Quarta-feira</h3>
+
+                        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200/70">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="font-extrabold text-iasd-navy text-2xl">19h30</span>
+                                <span class="text-xs font-bold text-indigo-700 bg-white px-2.5 py-1 rounded-md border border-slate-200">Oração</span>
+                            </div>
+                            <p class="font-bold text-slate-800 text-base">Culto de Oração e Testemunhos</p>
+                            <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+                                Um momento especial no meio da semana para agradecer pelas bênçãos alcançadas, orar uns pelos outros e ouvir a Palavra.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="mt-8 pt-5 border-t border-slate-100">
+                        <button type="button" onclick="copiarLembrete('Culto de Oração (Quarta-feira) - IASD Mangueiras às 19h30')" class="w-full inline-flex items-center justify-center gap-2 bg-slate-100 hover:bg-slate-200 text-iasd-navy font-bold text-sm py-3.5 px-5 rounded-xl transition-colors">
+                            <i data-lucide="calendar-plus" class="w-4 h-4 text-iasd-blue"></i>
+                            <span>Copiar Horário para Convidar</span>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Nota Discreta de Programação -->
+            <p class="text-center text-xs sm:text-sm text-slate-500 mt-8">
+                * Os horários acima seguem nossa programação regular e podem ser ajustados em semanas especiais de evangelismo ou feriados.
+            </p>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 4. SEÇÃO RECURSOS & PARCEIROS OFICIAIS                                -->
+    <!-- ===================================================================== -->
+    <section id="parceiros" class="py-20 lg:py-24 bg-white border-t border-slate-200/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <span class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-iasd-blue bg-sky-50 px-3.5 py-1.5 rounded-lg mb-3">
+                    <i data-lucide="globe" class="w-4 h-4"></i>
+                    Ecossistema Adventista
+                </span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-iasd-navy tracking-tight">
+                    Recursos & Parceiros Oficiais
+                </h2>
+                <p class="text-slate-600 mt-3 text-base">
+                    Acesse conteúdos oficiais da Igreja Adventista para seu crescimento espiritual diário, estudos bíblicos e programação cristã.
+                </p>
+            </div>
+
+            <!-- Grid dos 3 Parceiros Solicitados -->
+            <div class="grid md:grid-cols-3 gap-8">
+                
+                <!-- Parceiro 1: Lição da Escola Sabatina (Adultos) -->
+                <div class="group bg-iasd-light hover:bg-white rounded-3xl p-8 border border-slate-200/90 hover:border-iasd-blue/40 shadow-sm hover:shadow-xl transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-iasd-navy text-amber-400 flex items-center justify-center mb-6 shadow-md group-hover:scale-105 transition-transform">
+                            <i data-lucide="book-open-check" class="w-7 h-7"></i>
+                        </div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-iasd-blue">Estudo Diário</span>
+                        <h3 class="text-xl font-extrabold text-iasd-navy mt-1 mb-3">
+                            Lição da Escola Sabatina (Adultos)
+                        </h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-6">
+                            Estude a lição diária online, acompanhe os comentários bíblicos da semana e aprofunde seu conhecimento das Escrituras onde estiver.
+                        </p>
+                    </div>
+                    <a href="https://mais.cpb.com.br/licao-adultos/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 w-full bg-iasd-navy hover:bg-iasd-blue text-white font-bold text-sm py-3.5 px-5 rounded-xl transition-colors">
+                        <span>Estudar Lição Online</span>
+                        <i data-lucide="external-link" class="w-4 h-4"></i>
+                    </a>
+                </div>
+
+                <!-- Parceiro 2: TV e Rádio Novo Tempo -->
+                <div class="group bg-iasd-light hover:bg-white rounded-3xl p-8 border border-slate-200/90 hover:border-iasd-blue/40 shadow-sm hover:shadow-xl transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-iasd-blue to-cyan-500 text-white flex items-center justify-center mb-6 shadow-md group-hover:scale-105 transition-transform">
+                            <i data-lucide="radio-tower" class="w-7 h-7"></i>
+                        </div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-iasd-blue">Canal da Esperança</span>
+                        <h3 class="text-xl font-extrabold text-iasd-navy mt-1 mb-3">
+                            TV e Rádio Novo Tempo
+                        </h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-6">
+                            Programação 24 horas de esperança, música cristã, programas sobre família, saúde, estudos bíblicos gratuitos e notícias.
+                        </p>
+                    </div>
+                    <a href="https://www.novotempo.com/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 w-full bg-iasd-blue hover:bg-iasd-navy text-white font-bold text-sm py-3.5 px-5 rounded-xl transition-colors">
+                        <span>Acessar Portal Novo Tempo</span>
+                        <i data-lucide="external-link" class="w-4 h-4"></i>
+                    </a>
+                </div>
+
+                <!-- Parceiro 3: Casa Publicadora Brasileira (CPB) -->
+                <div class="group bg-iasd-light hover:bg-white rounded-3xl p-8 border border-slate-200/90 hover:border-iasd-blue/40 shadow-sm hover:shadow-xl transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-iasd-gold to-iasd-amber text-iasd-navy flex items-center justify-center mb-6 shadow-md group-hover:scale-105 transition-transform">
+                            <i data-lucide="library" class="w-7 h-7"></i>
+                        </div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-iasd-gold">Editora Oficial</span>
+                        <h3 class="text-xl font-extrabold text-iasd-navy mt-1 mb-3">
+                            Casa Publicadora Brasileira (CPB)
+                        </h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-6">
+                            Bíblias de estudo, livros denominacionais, meditações diárias, revistas e materiais educativos para crianças, jovens e adultos.
+                        </p>
+                    </div>
+                    <a href="https://cpb.com.br/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 w-full bg-iasd-navy hover:bg-iasd-blue text-white font-bold text-sm py-3.5 px-5 rounded-xl transition-colors">
+                        <span>Visitar Loja & Portal CPB</span>
+                        <i data-lucide="external-link" class="w-4 h-4"></i>
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 5. SEÇÃO LOCALIZAÇÃO & CONTATO                                        -->
+    <!-- ===================================================================== -->
+    <section id="localizacao" class="py-20 lg:py-24 bg-iasd-light border-t border-slate-200/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-white rounded-3xl shadow-xl border border-slate-200/80 overflow-hidden">
+                <div class="grid lg:grid-cols-12">
+                    
+                    <!-- Informações de Endereço e Contato -->
+                    <div class="lg:col-span-5 p-8 sm:p-10 lg:p-12 flex flex-col justify-between">
+                        <div>
+                            <span class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-iasd-blue bg-sky-50 px-3 py-1.5 rounded-lg mb-4">
+                                <i data-lucide="map-pin" class="w-4 h-4"></i>
+                                Venha nos Visitar
+                            </span>
+                            <h2 class="text-3xl font-extrabold text-iasd-navy tracking-tight mb-4">
+                                Localização & Contato
+                            </h2>
+                            <p class="text-slate-600 text-sm leading-relaxed mb-8">
+                                Nossa equipe de recepção estará pronta para acolher você e sua família com carinho.
+                            </p>
+
+                            <div class="space-y-5">
+                                <!-- Endereço Editável -->
+                                <div class="flex items-start gap-4">
+                                    <div class="w-10 h-10 rounded-xl bg-sky-50 text-iasd-blue flex items-center justify-center shrink-0 mt-0.5">
+                                        <i data-lucide="navigation" class="w-5 h-5"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-iasd-navy text-sm">Endereço da Igreja</h4>
+                                        <p class="text-slate-600 text-sm mt-0.5">Rua das Mangueiras - Bairro Mangueiras</p>
+                                        <p class="text-xs text-slate-400 mt-0.5">(Atualize com o número, CEP e cidade exatos)</p>
+                                    </div>
+                                </div>
+
+                                <!-- Recepção -->
+                                <div class="flex items-start gap-4">
+                                    <div class="w-10 h-10 rounded-xl bg-amber-50 text-iasd-gold flex items-center justify-center shrink-0 mt-0.5">
+                                        <i data-lucide="clock" class="w-5 h-5"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-iasd-navy text-sm">Recepção nos Cultos</h4>
+                                        <p class="text-slate-600 text-sm mt-0.5">Sábados a partir das 08h45 &bull; Quartas e Domingos a partir das 19h15</p>
+                                    </div>
+                                </div>
+
+                                <!-- Canal Social -->
+                                <div class="flex items-start gap-4">
+                                    <div class="w-10 h-10 rounded-xl bg-red-50 text-red-600 flex items-center justify-center shrink-0 mt-0.5">
+                                        <i data-lucide="youtube" class="w-5 h-5"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-iasd-navy text-sm">Mídia & Transmissões</h4>
+                                        <a href="https://www.youtube.com/c/iasdmangueiras" target="_blank" rel="noopener noreferrer" class="text-iasd-blue hover:underline text-sm mt-0.5 inline-block font-medium">
+                                            youtube.com/c/iasdmangueiras
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Botões de Ação -->
+                        <div class="mt-9 pt-6 border-t border-slate-100 flex flex-col sm:flex-row gap-3">
+                            <a href="https://www.google.com/maps/search/?api=1&query=Igreja+Adventista+do+Setimo+Dia+Mangueiras" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-2 bg-iasd-navy hover:bg-iasd-blue text-white font-bold text-sm py-3.5 px-5 rounded-xl transition-colors">
+                                <i data-lucide="map" class="w-4 h-4"></i>
+                                <span>Como Chegar</span>
+                            </a>
+                            <!-- Substitua 5500000000000 pelo número de WhatsApp da igreja -->
+                            <a href="https://wa.me/5500000000000?text=Ol%C3%A1!%20Gostaria%20de%20mais%20informa%C3%A7%C3%B5es%20sobre%20a%20IASD%20Mangueiras." target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm py-3.5 px-5 rounded-xl transition-colors">
+                                <i data-lucide="message-circle" class="w-4 h-4"></i>
+                                <span>Falar no WhatsApp</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Mapa Visual Interativo / Ilustração de Localização -->
+                    <div class="lg:col-span-7 relative min-h-[340px] bg-slate-100 flex items-center justify-center overflow-hidden">
+                        <iframe 
+                            title="Mapa de localização IASD Mangueiras"
+                            class="w-full h-full min-h-[360px] border-0"
+                            loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade"
+                            src="https://www.openstreetmap.org/export/embed.html?bbox=-47.95,-23.40,-47.80,-23.30&amp;layer=mapnik">
+                        </iframe>
+                        <!-- Cartão Flutuante sobre o Mapa -->
+                        <div class="absolute bottom-4 left-4 right-4 sm:right-auto bg-white/95 backdrop-blur-md p-4 rounded-2xl shadow-lg border border-slate-200/80 max-w-sm">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-xl bg-iasd-navy text-amber-400 flex items-center justify-center shrink-0">
+                                    <i data-lucide="church" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <p class="font-bold text-iasd-navy text-sm">IASD Mangueiras</p>
+                                    <p class="text-xs text-slate-500">Clique em "Como Chegar" para abrir a rota no GPS.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 6. RODAPÉ (FOOTER)                                                    -->
+    <!-- ===================================================================== -->
+    <footer class="bg-iasd-navy text-slate-300 pt-16 pb-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-white/10">
+                
+                <!-- Coluna 1: Identidade -->
+                <div class="lg:col-span-2">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center">
+                            <svg class="w-6 h-6 text-amber-400" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M18 4C18 4 22.5 8.8 22.5 12.8C22.5 15.3 20.5 17.3 18 17.3C15.5 17.3 13.5 15.3 13.5 12.8C13.5 10.6 15.2 8.2 16.5 6.8C16.2 8.5 17.1 9.8 18 10.2C17.5 8.2 18 4 18 4Z" fill="#F59E0B"/>
+                                <path d="M18 12V27M13.5 17.5H22.5" stroke="white" stroke-width="2.2" stroke-linecap="round"/>
+                                <path d="M7 24.5C10.5 23.2 14.5 24.2 18 26.8C21.5 24.2 25.5 23.2 29 24.5V30.5C25.5 29.2 21.5 30.2 18 32.5C14.5 30.2 10.5 29.2 7 30.5V24.5Z" stroke="white" stroke-width="2" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <span class="font-display font-extrabold text-xl text-white block leading-none">IASD Mangueiras</span>
+                            <span class="text-xs text-sky-300">Igreja Adventista do Sétimo Dia</span>
+                        </div>
+                    </div>
+                    <p class="text-sm text-slate-300/90 max-w-md leading-relaxed mb-6">
+                        Anunciando o evangelho eterno de Jesus Cristo e preparando um povo para o Seu breve retorno. Seja sempre bem-vindo à nossa comunidade!
+                    </p>
+                    <a href="https://www.youtube.com/c/iasdmangueiras" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-white/10 hover:bg-red-600 text-white text-xs font-bold px-4 py-2.5 rounded-xl transition-colors">
+                        <i data-lucide="youtube" class="w-4 h-4"></i>
+                        <span>@IASDMangueiras no YouTube</span>
+                    </a>
+                </div>
+
+                <!-- Coluna 2: Navegação Rápida -->
+                <div>
+                    <h4 class="font-bold text-white text-sm uppercase tracking-wider mb-4">Navegação</h4>
+                    <ul class="space-y-2.5 text-sm">
+                        <li><a href="#inicio" class="hover:text-amber-300 transition-colors">Início</a></li>
+                        <li><a href="#aovivo" class="hover:text-amber-300 transition-colors">Culto Ao Vivo & Vídeos</a></li>
+                        <li><a href="#horarios" class="hover:text-amber-300 transition-colors">Horários de Culto</a></li>
+                        <li><a href="#parceiros" class="hover:text-amber-300 transition-colors">Recursos & Parceiros</a></li>
+                        <li><a href="#localizacao" class="hover:text-amber-300 transition-colors">Localização & Contato</a></li>
+                    </ul>
+                </div>
+
+                <!-- Coluna 3: Links Oficiais -->
+                <div>
+                    <h4 class="font-bold text-white text-sm uppercase tracking-wider mb-4">Links Oficiais</h4>
+                    <ul class="space-y-2.5 text-sm">
+                        <li>
+                            <a href="https://www.youtube.com/c/iasdmangueiras" target="_blank" rel="noopener noreferrer" class="hover:text-amber-300 transition-colors inline-flex items-center gap-1.5">
+                                <span>YouTube IASD Mangueiras</span>
+                                <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://mais.cpb.com.br/licao-adultos/" target="_blank" rel="noopener noreferrer" class="hover:text-amber-300 transition-colors inline-flex items-center gap-1.5">
+                                <span>Lição da Escola Sabatina</span>
+                                <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://www.novotempo.com/" target="_blank" rel="noopener noreferrer" class="hover:text-amber-300 transition-colors inline-flex items-center gap-1.5">
+                                <span>TV e Rádio Novo Tempo</span>
+                                <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://cpb.com.br/" target="_blank" rel="noopener noreferrer" class="hover:text-amber-300 transition-colors inline-flex items-center gap-1.5">
+                                <span>Casa Publicadora Brasileira</span>
+                                <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Linha Inferior de Direitos Autorais -->
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+                <p>&copy; <span id="ano-atual"></span> IASD Mangueiras &mdash; Igreja Adventista do Sétimo Dia. Todos os direitos reservados.</p>
+                <p class="text-slate-400">“Ora vem, Senhor Jesus.” &mdash; Apocalipse 22:20</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast de Notificação (Substitui alert() de forma elegante) -->
+    <div id="toast-notificacao" class="fixed bottom-5 right-5 z-50 hidden items-center gap-3 bg-iasd-navy text-white px-5 py-3.5 rounded-2xl shadow-2xl border border-white/15 text-sm font-medium transition-all">
+        <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-400 shrink-0"></i>
+        <span id="toast-texto">Horário copiado!</span>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- SCRIPTS DE INTERATIVIDADE                                             -->
+    <!-- ===================================================================== -->
+    <script>
+        // Inicializa os ícones Lucide
+        lucide.createIcons();
+
+        // Atualiza automaticamente o ano no rodapé
+        document.getElementById('ano-atual').textContent = new Date().getFullYear();
+
+        // Controle do Menu Mobile (Hambúrguer)
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Filtro das Abas de Vídeos Gravados (Todos, Sábado, Quarta-feira, Domingo)
+        const filterButtons = document.querySelectorAll('.video-filter-btn');
+        const videoCards = document.querySelectorAll('.video-card');
+
+        filterButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Atualiza estilo ativo dos botões
+                filterButtons.forEach(b => {
+                    b.classList.remove('bg-white', 'text-iasd-navy', 'shadow-sm', 'font-bold');
+                    b.classList.add('text-slate-600', 'font-semibold');
+                });
+                btn.classList.add('bg-white', 'text-iasd-navy', 'shadow-sm', 'font-bold');
+                btn.classList.remove('text-slate-600', 'font-semibold');
+
+                const selectedFilter = btn.getAttribute('data-filter');
+
+                videoCards.forEach(card => {
+                    const categories = card.getAttribute('data-category');
+                    if (selectedFilter === 'todos' || categories.includes(selectedFilter)) {
+                        card.classList.remove('hidden');
+                    } else {
+                        card.classList.add('hidden');
+                    }
+                });
+            });
+        });
+
+        // Função para copiar convite/horário para a área de transferência com feedback visual
+        function copiarLembrete(texto) {
+            const mensagemCompleta = `${texto} | Assista ao vivo em: https://www.youtube.com/c/iasdmangueiras`;
+            const tempInput = document.createElement('textarea');
+            tempInput.value = mensagemCompleta;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+                mostrarToast('Convite copiado! Cole no WhatsApp para compartilhar.');
+            } catch (err) {
+                mostrarToast('Não foi possível copiar automaticamente.');
+            }
+            document.body.removeChild(tempInput);
+        }
+
+        function mostrarToast(mensagem) {
+            const toast = document.getElementById('toast-notificacao');
+            const toastTexto = document.getElementById('toast-texto');
+            toastTexto.textContent = mensagem;
+            toast.classList.remove('hidden');
+            toast.classList.add('flex');
+
+            setTimeout(() => {
+                toast.classList.add('hidden');
+                toast.classList.remove('flex');
+            }, 3500);
+        }
+    </script>
+</body>
+</html>
